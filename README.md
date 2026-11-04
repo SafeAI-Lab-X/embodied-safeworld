@@ -38,7 +38,7 @@ The website uses a uniform white background, monochrome interface, and original-
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:4173/`. See [DEPLOYMENT.md](DEPLOYMENT.md) for GitHub Pages setup and [ASSETS.md](ASSETS.md) for media and result provenance. The project website link above becomes available after Pages is enabled.
+Open `http://127.0.0.1:4173/`. See [DEPLOYMENT.md](DEPLOYMENT.md) for GitHub Pages setup and [ASSETS.md](ASSETS.md) for media and result provenance. The project website is live on GitHub Pages.
 
 ## 中文介绍
 
