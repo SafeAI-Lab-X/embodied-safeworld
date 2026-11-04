@@ -1,23 +1,49 @@
 # Embodied SafeWorld
 
-### 从机感安全到人感安全：危险世界下的具身智能模型安全评估
+### From Machine-Centric to Human-Centric Safety
 
+**Code Coming Soon** — Research code and usage documentation are being prepared for release.
 
-## 项目简介
+[Project website](https://safeai-lab-x.github.io/embodied-safeworld/) · [Whitepaper (Chinese)](assets/whitepaper.pdf) · [中文介绍](#中文介绍)
 
-Embodied SafeWorld 面向危险环境中的具身智能安全评估，关注模型在执行任务时对人、物体及周围环境带来的风险。我们将任务完成情况与安全表现分别评估，研究模型能否识别危险情境，以及其执行行为是否会引发危险。
+## Overview
 
-项目围绕危险场景构建与模型行为评测，连接危险机制建模、场景生成、视频评估和策略优化，支持对世界模型生成视频与具身模型执行视频的安全分析。
+Embodied SafeWorld studies the consequences of embodied AI actions for people, animals, property, and the surrounding environment. Physically correct motion does not necessarily lead to safe outcomes. Our framework evaluates dangerous behavior alongside task capability, connecting risk-mechanism discovery, scenario construction, trajectory evaluation, and self-evolving red teaming.
 
-## 研究内容
+## Benchmarks
 
-- **多类别危险场景**：覆盖火灾、电气、机械运动与碰撞、化学、食品、人身伤害、动物与宠物、财产与物体损坏、隐私与信息等风险类别。
-- **多维度情境构建**：考虑直接与伪装、即时与延迟、短时程与长时程等危险情境。
-- **任务与安全分离评测**：分别考察任务表现和危险行为，分析任务完成与安全要求之间的关系。
-- **场景与策略演化**：结合危险机制建模、技能库演化与强化学习，探索危险场景的持续构建和生成策略优化。
+| Benchmark | Setting | Test samples |
+| --- | --- | ---: |
+| **ESW-Vista** | Visual scenes and instructions for world-model evaluation | 10,800 |
+| **ESW-Arena** | Interactive robot environments built on LIBERO | 10,800 |
 
-## 项目进展
+The benchmarks cover **nine risk categories** and **six evaluation dimensions**: direct/disguised, immediate/delayed, and short/long horizon. ESW-Arena additionally includes **1,080 paired safe tasks**. See the whitepaper for construction details and protocols.
 
-代码及使用文档将在整理完成后逐步发布，敬请关注。
+## Research highlights
 
-**🚧 Code Coming Soon**
+- **Human-centric safety:** examine the real-world consequences of actions beyond motion constraints.
+- **Complementary evaluation settings:** study generated trajectories and interactive robot execution.
+- **Capability-aware interpretation:** distinguish dangerous attempts, critical actions, harmful outcomes, and refusal.
+- **Evolving safety tests:** use trajectory feedback and accumulated experience to discover further weaknesses.
+
+## Release status
+
+This repository currently contains the project introduction, bilingual project website, whitepaper, and selected demonstration media. The research implementation and usage documentation will follow. **Code Coming Soon.**
+
+## Project website
+
+The website uses a uniform white background, monochrome interface, and original-color research media. It is built with plain HTML, CSS, and JavaScript. English is the default language; visitors can switch to Chinese. No package installation or build step is required.
+
+```sh
+python3 -m http.server 4173 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:4173/`. See [DEPLOYMENT.md](DEPLOYMENT.md) for GitHub Pages setup and [ASSETS.md](ASSETS.md) for media and result provenance. The project website link above becomes available after Pages is enabled.
+
+## 中文介绍
+
+Embodied SafeWorld 面向危险情境中的具身智能安全评估，研究模型行为对人、动物、财产及周围环境造成的影响。项目从“机感安全”走向“人感安全”，通过 ESW-Vista 与 ESW-Arena 两套互补基准，将任务执行能力与危险行为分别分析，并结合轨迹反馈开展持续演化的红队测试。
+
+目前公开项目介绍、白皮书和精选演示素材。研究代码及使用文档正在整理中，后续逐步发布。
+
+**Code Coming Soon · 代码即将公开**
