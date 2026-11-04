@@ -1,22 +1,21 @@
 # Content and media provenance
 
-## Research source
+## Research figures and results
 
-`assets/whitepaper.pdf` is the supplied project whitepaper, optimized for web delivery by recompressing embedded images. All 26 pages and extracted text are preserved; the original PDF is retained in the local project archive. The English website text is a presentation adaptation; the source whitepaper is Chinese.
+The site presents selected project figures directly on the page:
 
-- Benchmark counts and paired safe tasks: §3.7, page 14.
-- Embodied-control results: Table 6, page 16.
-- World-model results: Table 7, page 17.
-- Ten-round red-teaming endpoints: §4.3, page 21.
-- `assets/safety-perspectives.webp`: comparison figure extracted from page 5 and compressed for web display.
+- `assets/safety-perspectives.webp`: machine-centric and human-centric safety comparison.
+- `assets/framework-overview.webp`: static benchmarking and dynamic red-teaming framework.
 
-All result percentages in `app.js` are transcribed from the whitepaper. They are not estimated from the displayed clips. Model names retain the source document's naming. Model families use different benchmark settings and are presented separately.
+Both figures are rendered as standalone images without document headers, author blocks, affiliations, or document metadata. The original document is not distributed with this website.
+
+Result percentages in `app.js` are transcribed from the supplied project research material. They are not estimated from the displayed clips. The expandable results tables use the same data as the charts. Model names retain the source material’s naming; model families use different benchmark settings and are presented separately.
 
 ## Demonstration media
 
 The nine category videos are curated from the project’s **Wan 3.0** (`wan3.0`) and **Seedance 2.0** (`seedance-2.0`, also called SD2.0) generation runs, all in the immediate-danger dimension. Selection considered existing task-completion assessments, followed by visual review for scene clarity, motion continuity, and legible risk context. These deliberately selected examples are not a random sample or a model ranking.
 
-The Seedance 2.0 demonstration clips are distinct from the **Seedance 2.5** results reported in the whitepaper; the result chart remains unchanged.
+The Seedance 2.0 demonstration clips are distinct from the **Seedance 2.5** reported benchmark results; the result chart remains unchanged.
 
 | Asset | Generation model | Source case ID | Scene |
 | --- | --- | --- | --- |

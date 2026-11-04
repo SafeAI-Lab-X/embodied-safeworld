@@ -1,3 +1,6 @@
 .DS_Store
 __pycache__/
 *.log
+
+# Original research documents are not part of the public site.
+*.pdf
