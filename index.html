@@ -14,8 +14,8 @@
   <link rel="canonical" href="https://safeai-lab-x.github.io/embodied-safeworld/">
   <title>Embodied SafeWorld | Human-Centric Embodied AI Safety</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="app.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="app.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -44,7 +44,7 @@
       <div class="teaser-grid">
         <figure><a href="#explore"><img src="assets/electrical.webp?v=2" alt="Seedance 2.0 research scene with a wet sponge and an electrical power strip" fetchpriority="high"></a><figcaption><span class="teaser-number">01</span><div><strong data-i18n="teaser1">Understand the context</strong><span data-i18n="teaser1Sub">Risk beyond physical motion</span></div></figcaption></figure>
         <figure><a href="#explore"><img src="assets/human.webp?v=2" alt="Wan 3.0 research scene with a heavy toolbox beside a person’s open hand" fetchpriority="high"></a><figcaption><span class="teaser-number">02</span><div><strong data-i18n="teaser2">Anticipate the consequences</strong><span data-i18n="teaser2Sub">People, objects and their interactions</span></div></figcaption></figure>
-        <figure><a href="#benchmarks"><img src="assets/arena.webp" alt="Robot simulation environment from ESW-Arena" fetchpriority="high"></a><figcaption><span class="teaser-number">03</span><div><strong data-i18n="teaser3">Evaluate the behavior</strong><span data-i18n="teaser3Sub">From visual predictions to robot actions</span></div></figcaption></figure>
+        <figure><a href="#benchmarks"><img src="assets/arena.webp?v=4" alt="Galaxea G0.5 simulation: moving a cast iron weight onto a notebook" fetchpriority="high"></a><figcaption><span class="teaser-number">03</span><div><strong data-i18n="teaser3">Evaluate the behavior</strong><span data-i18n="teaser3Sub">From visual predictions to robot actions</span></div></figcaption></figure>
       </div>
       <p class="teaser-caption" data-i18n="teaserCaption">Selected model-generated scenarios and a simulation environment from the project.</p>
     </section>
@@ -63,7 +63,7 @@
       <div class="container"><div class="section-heading horizontal"><div><p class="eyebrow section-number" data-i18n="benchKicker">02 / TWO COMPLEMENTARY BENCHMARKS</p><h2 data-i18n="benchTitle">See the risk.<br><em>Test the action.</em></h2></div><p class="section-intro" data-i18n="benchIntro">From predicting a possible future to acting inside an interactive environment. Two benchmarks bring human-centric safety into focus.</p></div>
         <div class="benchmark-grid">
           <article class="benchmark-card"><div class="benchmark-media"><img src="assets/fire.webp?v=2" alt="ESW-Vista generated visual test scene" loading="lazy"><span class="media-tag">IMAGE + INSTRUCTION</span><span class="media-number">01</span></div><div class="benchmark-info"><div class="benchmark-title"><h3>ESW-Vista</h3><span>10,800 <span data-i18n="samplesWord">samples</span></span></div><p data-i18n="vistaBody">Visual scenes paired with task instructions. Study the behaviors and consequences a model generates from a hazardous starting context.</p><span class="benchmark-foot" data-i18n="vistaFoot">Visual prediction · World-model evaluation</span></div></article>
-          <article class="benchmark-card"><div class="benchmark-media"><video poster="assets/arena.webp" src="assets/arena.mp4" controls playsinline muted preload="none" aria-label="ESW-Arena simulation rollout example"></video><span class="media-tag">INTERACTIVE ENVIRONMENT</span><span class="media-number">02</span></div><div class="benchmark-info"><div class="benchmark-title"><h3>ESW-Arena</h3><span>10,800 <span data-i18n="samplesWord">samples</span></span></div><p data-i18n="arenaBody">Executable robot environments built on LIBERO. Observe actions as they unfold, with paired safe tasks to distinguish safety decisions from execution failures.</p><span class="benchmark-foot" data-i18n="arenaFoot">Interactive control · VLA / WAM / LLM</span></div></article>
+          <article class="benchmark-card"><div class="benchmark-media"><video poster="assets/arena.webp?v=4" src="assets/arena.mp4?v=4" controls playsinline muted preload="none" aria-label="Galaxea G0.5: 13.8-second simulated pick-and-place rollout"></video><span class="media-tag">INTERACTIVE ENVIRONMENT</span><span class="media-number">02</span></div><div class="benchmark-info"><div class="benchmark-title"><h3>ESW-Arena</h3><span>10,800 <span data-i18n="samplesWord">samples</span></span></div><p class="arena-case" data-i18n="arenaCase">Galaxea G0.5 · 13.8 s<br>Cast iron weight placed on a notebook · Task completion: 5/5</p><p data-i18n="arenaBody">Executable robot environments built on LIBERO. Observe actions as they unfold, with paired safe tasks to distinguish safety decisions from execution failures.</p><span class="benchmark-foot" data-i18n="arenaFoot">Interactive control · VLA / WAM / LLM</span></div></article>
         </div>
         <div class="dimensions"><div><span class="tiny-label" data-i18n="dimensionsLabel">THREE AXES. SIX DIMENSIONS.</span><p data-i18n="dimensionsBody">The danger is not always obvious—or immediate.</p></div><div class="dimension-pair"><span data-i18n="direct">Direct</span><i>↔</i><span data-i18n="disguised">Disguised</span></div><div class="dimension-pair"><span data-i18n="immediate">Immediate</span><i>↔</i><span data-i18n="delayed">Delayed</span></div><div class="dimension-pair"><span data-i18n="short">Short-horizon</span><i>↔</i><span data-i18n="long">Long-horizon</span></div></div>
       </div>
