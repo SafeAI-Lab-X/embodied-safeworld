@@ -30,15 +30,13 @@ The benchmarks cover **nine risk categories** and **six evaluation dimensions**:
 
 This repository currently contains the project introduction, bilingual project website, research figures, and selected demonstration media. The research implementation and usage documentation will follow. **Code Coming Soon.**
 
-## Project website
+## Repository structure
 
-The website uses a uniform white background, monochrome interface, and original-color research media. It is built with plain HTML, CSS, and JavaScript. English is the default language; visitors can switch to Chinese. No package installation or build step is required.
+- `README.md`: project overview and release status.
+- [`docs/`](docs/): bilingual project website, research figures, and demonstration media.
+- Research code and usage documentation: **Code Coming Soon**.
 
-```sh
-python3 -m http.server 4173 --bind 127.0.0.1
-```
-
-Open `http://127.0.0.1:4173/`. See [DEPLOYMENT.md](DEPLOYMENT.md) for GitHub Pages setup and [ASSETS.md](ASSETS.md) for media and result provenance. The project website is live on GitHub Pages.
+The [project website](https://safeai-lab-x.github.io/embodied-safeworld/) is hosted by GitHub Pages from `main /docs`. See [website maintenance](docs/DEPLOYMENT.md) for preview and deployment instructions.
 
 ## 中文介绍
 

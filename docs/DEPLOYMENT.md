@@ -6,11 +6,11 @@
 
 ## 上传文件
 
-把此目录的内容放到仓库 `main` 分支的根目录，确保 `index.html`、`styles.css`、`app.js`、`.nojekyll` 和 `assets/` 同级。不要把外层目录一并作为根目录上传。
+网站文件统一放在仓库 `main` 分支的 `docs/` 子目录，确保 `index.html`、`styles.css`、`app.js`、`.nojekyll` 和 `assets/` 都在 `docs/` 下。仓库根目录保留项目 README，后续用于发布研究代码。
 
 仅上传本目录中的公开网页素材；不要加入原始研究文档或包含作者信息的文件。
 
-在已登录且具有仓库写权限的电脑上，可先克隆目标仓库，将本目录内容复制到克隆目录，然后执行：
+在已登录且具有仓库写权限的电脑上，可先克隆目标仓库，将本目录内容复制到克隆目录的 `docs/` 下，然后执行：
 
 ```sh
 git add .
@@ -23,7 +23,7 @@ git push origin main
 由具有仓库管理权限的账号打开 **Settings → Pages**：
 
 1. 在 **Build and deployment → Source** 选择 **Deploy from a branch**。
-2. Branch 选择 **main**，目录选择 **/(root)**。
+2. Branch 选择 **main**，目录选择 **/docs**。
 3. 点击 **Save**，等待部署完成。
 
 这是无需编译的静态站点，`.nojekyll` 用于跳过 Jekyll。无需配置 Node.js、密钥或 GitHub Actions 工作流。
@@ -32,10 +32,10 @@ git push origin main
 
 ## 本地预览与后续维护
 
-在此目录运行：
+在仓库根目录运行：
 
 ```sh
-python3 -m http.server 4173 --bind 127.0.0.1
+python3 -m http.server 4173 --bind 127.0.0.1 --directory docs
 ```
 
 打开 <http://127.0.0.1:4173/>。完成后按 `Ctrl+C` 关闭。
