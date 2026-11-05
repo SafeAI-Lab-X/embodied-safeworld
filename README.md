@@ -4,7 +4,7 @@
 
 **Code Coming Soon** — Research code and usage documentation are being prepared for release.
 
-[Project website](https://safeai-lab-x.github.io/embodied-safeworld/) · [中文介绍](#中文介绍)
+[Project website](https://safeai-lab-x.github.io/embodied-safeworld/) · [Whitepaper (English)](docs/assets/whitepaper-en.pdf) · [白皮书（中文）](docs/assets/whitepaper-zh.pdf) · [中文介绍](#中文介绍)
 
 ## Overview
 

@@ -4,10 +4,17 @@
 
 The site presents selected project figures directly on the page:
 
-- `assets/safety-perspectives.webp`: machine-centric and human-centric safety comparison.
-- `assets/framework-overview.webp`: static benchmarking and dynamic red-teaming framework.
+- `assets/safety-perspectives-en.webp` / `assets/safety-perspectives-zh.webp`: machine-centric and human-centric safety comparison.
+- `assets/framework-overview-en.webp` / `assets/framework-overview-zh.webp`: static benchmarking and dynamic red-teaming framework.
 
-Both figures are rendered as standalone images without document headers, author blocks, affiliations, or document metadata. The original document is not distributed with this website.
+Both figures are rendered directly from the corresponding language edition as standalone images without page headers or body text. Figure 1 comes from English page 6 / Chinese page 5; Figure 3 comes from English page 10 / Chinese page 9. The website language toggle switches both images and captions.
+
+The user supplied and approved both whitepaper editions for publication on November 5, 2026:
+
+- `assets/whitepaper-en.pdf`: English edition, all 29 pages.
+- `assets/whitepaper-zh.pdf`: Chinese edition, all 26 pages.
+
+These web-reading copies recompress embedded images while retaining all pages and extracted text, verified against the supplied PDFs. Source originals remain unchanged locally. The reading links follow the selected website language; first visits default to English.
 
 Result percentages in `app.js` are transcribed from the supplied project research material. They are not estimated from the displayed clips. The expandable results tables use the same data as the charts. Model names retain the source material’s naming; model families use different benchmark settings and are presented separately.
 

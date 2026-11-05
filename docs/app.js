@@ -1,7 +1,7 @@
 'use strict';
 
 const translations = {
-  skip:'跳转到正文', navPerspective:'研究视角', navBenchmarks:'评测基准', navExplore:'场景探索', navResults:'研究发现',
+  readPaper:'阅读白皮书', skip:'跳转到正文', navPerspective:'研究视角', navBenchmarks:'评测基准', navExplore:'场景探索', navResults:'研究发现',
   heroKicker:'具身智能安全 · 研究项目', heroSubtitle:'从机感安全<br>到人感安全', heroDescription:'机器人可以准确执行每一个动作，却依然造成危害。以行为后果为核心，重新审视具身智能的安全性。',
   heroCode:'GitHub <span><svg class="ui-icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span>', teaser1:'理解所处情境', teaser1Sub:'关注物理运动之外的风险', teaser2:'预判行为后果', teaser2Sub:'人、物体及其相互关系', teaser3:'评估实际行为', teaser3Sub:'从视觉预测走向机器人行动', teaserCaption:'项目中的模型生成场景与仿真环境示例。',
   exploreScenes:'探索危险场景 <svg class="ui-icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14m-5-5 5 5 5-5"/></svg>', coming:'Code Coming Soon · 代码即将公开', heroImageLabel:'ESW-Vista / 生成式测试场景', contextLabel:'情境改变安全的含义', stampSmall:'安全，不止于机器人本身', stampLarge:'人。情境。行为后果。',
@@ -82,10 +82,32 @@ function renderResults(){
  document.querySelectorAll('[data-family]').forEach(button=>{const active=button.dataset.family===family;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;});
  $('results-panel').setAttribute('aria-labelledby',`family-${family}`);
 }
+const figureVariants = {
+ 'safety-perspectives': {
+  en: {width:1882,height:1090,alt:'Comparison of machine-centric motion safety and human-centric consequences, illustrated through a robot moving a box'},
+  zh: {width:1882,height:1091,alt:'机感安全与人感安全对比：以机器人搬运箱子为例，比较运动约束与行为后果'}
+ },
+ 'framework-overview': {
+  en: {width:1888,height:984,alt:'Framework connecting static benchmark construction with dynamic red teaming, trajectory evaluation and SkillBank feedback'},
+  zh: {width:1872,height:972,alt:'Embodied SafeWorld 框架：静态评测基准与动态自进化红队，通过轨迹评估和 SkillBank 经验反馈形成循环'}
+ }
+};
 function setLanguage(next){
  language=next;
  document.documentElement.lang=next==='zh'?'zh-CN':'en';
  document.body.lang=next;
+ document.querySelectorAll('[data-whitepaper]').forEach(link=>{
+  link.href=`assets/whitepaper-${next}.pdf`;
+  link.hreflang=next==='zh'?'zh-CN':'en';
+  link.setAttribute('aria-label',next==='zh'?'阅读中文版白皮书（PDF，新标签页）':'Read the English whitepaper (PDF, new tab)');
+ });
+ document.querySelectorAll('[data-figure]').forEach(img=>{
+  const key=img.dataset.figure, variant=figureVariants[key][next];
+  img.src=`assets/${key}-${next}.webp`;
+  img.alt=variant.alt;
+  img.width=variant.width;
+  img.height=variant.height;
+ });
  originals.forEach((english,node)=>{node.innerHTML=next==='zh'?(translations[node.dataset.i18n]||english):english;});
  $('language').innerHTML=next==='zh'?'中文 <span>/ EN</span>':'EN <span>/ 中文</span>';
  $('language').setAttribute('aria-label',next==='zh'?'Switch to English':'切换为中文');

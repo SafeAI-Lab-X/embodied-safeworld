@@ -2,5 +2,7 @@
 __pycache__/
 *.log
 
-# Original research documents are not part of the public site.
+# Only the two approved public whitepaper editions are included.
 *.pdf
+!docs/assets/whitepaper-en.pdf
+!docs/assets/whitepaper-zh.pdf
