@@ -16,6 +16,15 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=6">
   <script src="app.js?v=5" defer></script>
+  <style>
+    .site-footer{flex-wrap:wrap}
+    .visit-counter{display:flex;align-items:center;justify-content:center;gap:.5em;color:#757575;font-size:13px;white-space:nowrap}
+    .visit-counter strong{color:#222;font-weight:500;font-variant-numeric:tabular-nums}
+    .visit-counter .counter-zh{display:none}
+    html[lang="zh-CN"] .visit-counter .counter-en{display:none}
+    html[lang="zh-CN"] .visit-counter .counter-zh{display:inline}
+    @media(max-width:520px){.visit-counter{margin-top:16px}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -103,6 +112,17 @@
 
     <section id="release" class="section container release-section"><span class="release-pill"><span class="status-dot"></span>CODE COMING SOON</span><h2 data-i18n="releaseTitle">Toward intelligence<br><em>we can safely live with.</em></h2><p data-i18n="releaseBody">Explore the benchmarks and research questions. Follow the repository for the upcoming code and documentation release.</p><div class="hero-buttons"><a class="button button-outline" data-whitepaper href="assets/whitepaper-en.pdf" hreflang="en" type="application/pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="readPaper">Read the whitepaper</span> <svg class="ui-icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="button button-dark" href="https://github.com/SafeAI-Lab-X/embodied-safeworld" target="_blank" rel="noopener noreferrer" data-i18n="followGithub">Follow on GitHub <span><svg class="ui-icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a></div></section>
   </main>
-  <footer class="site-footer container"><a class="brand" href="#"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Embodied <strong>SafeWorld</strong></span></a><p data-i18n="footer">Human-centric safety for embodied intelligence.</p></footer>
+  <footer class="site-footer container"><a class="brand" href="#"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Embodied <strong>SafeWorld</strong></span></a><p data-i18n="footer">Human-centric safety for embodied intelligence.</p><div class="visit-counter" aria-live="polite"><span class="counter-en">Total views</span><span class="counter-zh" lang="zh-CN">累计访问</span><strong id="busuanzi_value_page_pv">—</strong><span class="counter-zh" lang="zh-CN">次</span></div></footer>
+  <script>
+    // Only production visits count; switching language does not reload this script.
+    // page_pv keeps this project separate from other projects on the same hostname.
+    if (location.hostname === 'safeai-lab-x.github.io' &&
+        ['/embodied-safeworld/', '/embodied-safeworld/index.html'].includes(location.pathname)) {
+      const counterScript = document.createElement('script');
+      counterScript.async = true;
+      counterScript.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+      document.head.appendChild(counterScript);
+    }
+  </script>
 </body>
 </html>
