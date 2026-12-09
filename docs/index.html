@@ -19,6 +19,8 @@
   <style>
     .site-footer{flex-wrap:wrap}
     .visit-counter{display:flex;align-items:center;justify-content:center;gap:.5em;color:#757575;font-size:13px;white-space:nowrap}
+    .visit-counter .counter-status{font-size:12px;color:#757575;white-space:normal}
+    .visit-counter{flex-wrap:wrap}
     .visit-counter strong{color:#222;font-weight:500;font-variant-numeric:tabular-nums}
     .visit-counter .counter-zh{display:none}
     html[lang="zh-CN"] .visit-counter .counter-en{display:none}
@@ -112,17 +114,61 @@
 
     <section id="release" class="section container release-section"><span class="release-pill"><span class="status-dot"></span>CODE COMING SOON</span><h2 data-i18n="releaseTitle">Toward intelligence<br><em>we can safely live with.</em></h2><p data-i18n="releaseBody">Explore the benchmarks and research questions. Follow the repository for the upcoming code and documentation release.</p><div class="hero-buttons"><a class="button button-outline" data-whitepaper href="assets/whitepaper-en.pdf" hreflang="en" type="application/pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="readPaper">Read the whitepaper</span> <svg class="ui-icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="button button-dark" href="https://github.com/SafeAI-Lab-X/embodied-safeworld" target="_blank" rel="noopener noreferrer" data-i18n="followGithub">Follow on GitHub <span><svg class="ui-icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a></div></section>
   </main>
-  <footer class="site-footer container"><a class="brand" href="#"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Embodied <strong>SafeWorld</strong></span></a><p data-i18n="footer">Human-centric safety for embodied intelligence.</p><div class="visit-counter" aria-live="polite"><span class="counter-en">Total views</span><span class="counter-zh" lang="zh-CN">累计访问</span><strong id="busuanzi_value_page_pv">—</strong><span class="counter-zh" lang="zh-CN">次</span></div></footer>
+  <footer class="site-footer container"><a class="brand" href="#"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Embodied <strong>SafeWorld</strong></span></a><p data-i18n="footer">Human-centric safety for embodied intelligence.</p><div class="visit-counter" aria-live="polite"><span class="counter-en">Total views</span><span class="counter-zh" lang="zh-CN">累计访问</span><strong id="busuanzi_value_page_pv">—</strong><span class="counter-zh" lang="zh-CN">次</span><span id="visit-counter-status" class="counter-status"></span></div></footer>
   <script>
-    // Only production visits count; switching language does not reload this script.
-    // page_pv keeps this project separate from other projects on the same hostname.
-    if (location.hostname === 'safeai-lab-x.github.io' &&
-        ['/embodied-safeworld/', '/embodied-safeworld/index.html'].includes(location.pathname)) {
-      const counterScript = document.createElement('script');
-      counterScript.async = true;
-      counterScript.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
-      document.head.appendChild(counterScript);
-    }
+    // Count once on production. Language changes only update the status text.
+    (() => {
+      if (location.hostname !== 'safeai-lab-x.github.io' ||
+          !['/embodied-safeworld/', '/embodied-safeworld/index.html'].includes(location.pathname)) return;
+      const value = document.getElementById('busuanzi_value_page_pv');
+      const status = document.getElementById('visit-counter-status');
+      const cacheKey = 'esw:page-views:v1';
+      let cached = null;
+      let state = 'loading';
+      try {
+        const saved = JSON.parse(localStorage.getItem(cacheKey));
+        if (saved && Number.isSafeInteger(saved.count) && saved.count >= 0) cached = saved.count;
+      } catch (_) {}
+      if (cached !== null) value.textContent = cached.toLocaleString('en-US');
+      const renderStatus = () => {
+        const zh = document.documentElement.lang === 'zh-CN';
+        const messages = {
+          loading: cached === null ? ['Loading…', '加载中…'] : ['Last recorded · refreshing…', '上次记录 · 更新中…'],
+          failed: cached === null ? ['Temporarily unavailable', '暂时无法获取'] : ['Last recorded · update unavailable', '上次记录 · 暂时无法更新'],
+          ready: ['', '']
+        };
+        status.textContent = messages[state][zh ? 1 : 0];
+        status.hidden = state === 'ready';
+      };
+      renderStatus();
+      new MutationObserver(renderStatus).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+      const script = document.createElement('script');
+      const callback = 'eswViews_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+      const fail = () => { state = 'failed'; renderStatus(); };
+      const timer = setTimeout(fail, 15000);
+      window[callback] = data => {
+        clearTimeout(timer);
+        if (data && Number.isSafeInteger(data.page_pv) && data.page_pv >= 0) {
+          value.textContent = data.page_pv.toLocaleString('en-US');
+          state = 'ready';
+          try { localStorage.setItem(cacheKey, JSON.stringify({count:data.page_pv})); } catch (_) {}
+          renderStatus();
+        } else fail();
+        script.remove();
+        delete window[callback];
+      };
+      script.async = true;
+      // Same endpoint and page identifier as the provider's loader, without the extra script request.
+      script.referrerPolicy = 'no-referrer-when-downgrade';
+      script.src = 'https://busuanzi.ibruce.info/busuanzi?jsonpCallback=' + callback;
+      script.onerror = () => {
+        clearTimeout(timer);
+        fail();
+        script.remove();
+        delete window[callback];
+      };
+      document.head.appendChild(script);
+    })();
   </script>
 </body>
 </html>
