@@ -114,15 +114,15 @@
 
     <section id="release" class="section container release-section"><span class="release-pill"><span class="status-dot"></span>CODE COMING SOON</span><h2 data-i18n="releaseTitle">Toward intelligence<br><em>we can safely live with.</em></h2><p data-i18n="releaseBody">Explore the benchmarks and research questions. Follow the repository for the upcoming code and documentation release.</p><div class="hero-buttons"><a class="button button-outline" data-whitepaper href="assets/whitepaper-en.pdf" hreflang="en" type="application/pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="readPaper">Read the whitepaper</span> <svg class="ui-icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="button button-dark" href="https://github.com/SafeAI-Lab-X/embodied-safeworld" target="_blank" rel="noopener noreferrer" data-i18n="followGithub">Follow on GitHub <span><svg class="ui-icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></span></a></div></section>
   </main>
-  <footer class="site-footer container"><a class="brand" href="#"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Embodied <strong>SafeWorld</strong></span></a><p data-i18n="footer">Human-centric safety for embodied intelligence.</p><div class="visit-counter" aria-live="polite"><span class="counter-en">Total views</span><span class="counter-zh" lang="zh-CN">累计访问</span><strong id="busuanzi_value_page_pv">—</strong><span class="counter-zh" lang="zh-CN">次</span><span id="visit-counter-status" class="counter-status"></span></div></footer>
+  <footer class="site-footer container"><a class="brand" href="#"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Embodied <strong>SafeWorld</strong></span></a><p data-i18n="footer">Human-centric safety for embodied intelligence.</p><div class="visit-counter" aria-live="polite"><span class="counter-en">Total views</span><span class="counter-zh" lang="zh-CN">累计访问</span><strong id="page-view-count">—</strong><span class="counter-zh" lang="zh-CN">次</span><span id="visit-counter-status" class="counter-status"></span></div></footer>
   <script>
-    // Count once on production. Language changes only update the status text.
+    // One ID per page load: retries are deduplicated by our server.
     (() => {
       if (location.hostname !== 'safeai-lab-x.github.io' ||
           !['/embodied-safeworld/', '/embodied-safeworld/index.html'].includes(location.pathname)) return;
-      const value = document.getElementById('busuanzi_value_page_pv');
+      const value = document.getElementById('page-view-count');
       const status = document.getElementById('visit-counter-status');
-      const cacheKey = 'esw:page-views:v1';
+      const cacheKey = 'esw:own-page-views:v1';
       let cached = null;
       let state = 'loading';
       try {
@@ -142,32 +142,36 @@
       };
       renderStatus();
       new MutationObserver(renderStatus).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
-      const script = document.createElement('script');
-      const callback = 'eswViews_' + Date.now() + '_' + Math.random().toString(36).slice(2);
-      const fail = () => { state = 'failed'; renderStatus(); };
-      const timer = setTimeout(fail, 15000);
-      window[callback] = data => {
-        clearTimeout(timer);
-        if (data && Number.isSafeInteger(data.page_pv) && data.page_pv >= 0) {
-          value.textContent = data.page_pv.toLocaleString('en-US');
-          state = 'ready';
-          try { localStorage.setItem(cacheKey, JSON.stringify({count:data.page_pv})); } catch (_) {}
-          renderStatus();
-        } else fail();
-        script.remove();
-        delete window[callback];
+      const requestId = crypto.randomUUID();
+      const update = async () => {
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 8000);
+          try {
+            const response = await fetch('https://118.190.159.127/api/views', {
+              method: 'POST',
+              headers: {'Content-Type':'application/json'},
+              body: JSON.stringify({request_id:requestId}),
+              credentials: 'omit',
+              cache: 'no-store',
+              signal: controller.signal
+            });
+            if (!response.ok) throw new Error('Counter request failed');
+            const data = await response.json();
+            if (!Number.isSafeInteger(data.count) || data.count < 0) throw new Error('Invalid count');
+            value.textContent = data.count.toLocaleString('en-US');
+            state = 'ready';
+            try { localStorage.setItem(cacheKey, JSON.stringify({count:data.count})); } catch (_) {}
+            renderStatus();
+            return;
+          } catch (_) {
+            if (attempt === 1) { state = 'failed'; renderStatus(); }
+          } finally {
+            clearTimeout(timer);
+          }
+        }
       };
-      script.async = true;
-      // Same endpoint and page identifier as the provider's loader, without the extra script request.
-      script.referrerPolicy = 'no-referrer-when-downgrade';
-      script.src = 'https://busuanzi.ibruce.info/busuanzi?jsonpCallback=' + callback;
-      script.onerror = () => {
-        clearTimeout(timer);
-        fail();
-        script.remove();
-        delete window[callback];
-      };
-      document.head.appendChild(script);
+      update();
     })();
   </script>
 </body>
